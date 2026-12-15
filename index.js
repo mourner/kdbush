@@ -206,6 +206,7 @@ export default class KDBush {
      */
     withinInto(qx, qy, r, out) {
         if (!this._finished) throw new Error('Data not yet indexed - call index.finish().');
+        if (r < 0) return 0;
 
         const {ids, coords, nodeSize} = this;
         STACK[0] = 0;
