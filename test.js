@@ -104,6 +104,18 @@ test('radius search', () => {
     // outside points not in range
 });
 
+test('a negative radius leaves the output untouched', () => {
+    const index = new KDBush(1);
+    index.add(0, 0);
+    index.finish();
+
+    const out = new Uint32Array([42]);
+    assert.equal(index.withinInto(0, 0, -1, out), 0);
+    assert.equal(out[0], 42);
+    assert.deepEqual(index.within(0, 0, -1), []);
+    assert.deepEqual(index.within(0, 0, 0), [0]);
+});
+
 test('radius search into a typed-array buffer', () => {
     const index = makeIndex();
     const expected = index.within(50, 50, 20);
