@@ -100,7 +100,7 @@ export default class KDBush {
      * @returns {number} An incremental index associated with the added item (starting from `0`).
      */
     add(x, y) {
-        const index = this._pos >> 1;
+        const index = this._pos / 2;
         this.ids[index] = index;
         this.coords[this._pos++] = x;
         this.coords[this._pos++] = y;
@@ -111,7 +111,7 @@ export default class KDBush {
      * Perform indexing of the added points.
      */
     finish() {
-        const numAdded = this._pos >> 1;
+        const numAdded = this._pos / 2;
         if (numAdded !== this.numItems) {
             throw new Error(`Added ${numAdded} items when expected ${this.numItems}.`);
         }
@@ -157,7 +157,7 @@ export default class KDBush {
             }
 
             // otherwise find the middle index
-            const m = (left + right) >> 1;
+            const m = Math.floor((left + right) / 2);
 
             // include the middle item if it's in range
             const x = coords[2 * m];
@@ -230,7 +230,7 @@ export default class KDBush {
             }
 
             // otherwise find the middle index
-            const m = (left + right) >> 1;
+            const m = Math.floor((left + right) / 2);
 
             // include the middle item if it's in range
             const x = coords[2 * m];
@@ -265,7 +265,7 @@ export default class KDBush {
 function sort(ids, coords, nodeSize, left, right, axis) {
     if (right - left <= nodeSize) return;
 
-    const m = (left + right) >> 1; // middle index
+    const m = Math.floor((left + right) / 2); // middle index
 
     // sort ids and coords around the middle index so that the halves lie
     // either left/right or top/bottom correspondingly (taking turns)
