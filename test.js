@@ -173,3 +173,17 @@ function sqDist(a, b) {
     const dy = a[1] - b[1];
     return dx * dx + dy * dy;
 }
+
+test('keeps point ids and search midpoints above the signed shift limit', () => {
+    // Model a sorted index of zeros followed by (1, 1) without allocating 6 GiB.
+    const last = 2 ** 30 + 1023;
+    const index = new KDBush(0).finish();
+    index.ids = [];
+    index.coords = new Proxy([], {get: (coords, key) => (key < 0 ? undefined : coords[key] ?? 0)});
+    index._pos = 2 * last;
+
+    const id = index.add(1, 1);
+    assert.deepEqual(index.range(1, 1, 1, 1), [last]);
+    assert.deepEqual(index.within(1, 1, 0), [last]);
+    assert.equal(id, last);
+});
